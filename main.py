@@ -3,7 +3,8 @@ import os
 ENTRY = """import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 const file = readdirSync('/input').find(f => f.endsWith('.in'));
 const lines = readFileSync('/input/' + file, 'utf8').split('\\n');
-if (lines.at(-1) === '') lines.pop(); // ignore trailing empty line
+if (lines.at(-1) === '') lines.pop(); // final newline, not a row
+if (lines.length > 1 && lines.at(-1) === '') lines.pop(); // trailing empty line
 const unique = [...new Set(lines)]; // first occurrence wins, header first
 writeFileSync('/output/' + file.slice(0, -3) + '.out',
   unique.length ? unique.join('\\n') + '\\n' : '');
